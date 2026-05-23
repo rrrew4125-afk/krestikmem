@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✕ Шутки от крестика | Мемы которые залетают</title>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Onest', sans-serif;
+            background: linear-gradient(135deg, #FFF500 0%, #FFEE00 100%);
+            color: #1a1a1a;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Фоновая текстура из точек */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Шапка */
+        header {
+            background: rgba(255, 245, 0, 0.95);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo-symbol {
+            color: #8B5CF6;
+            font-size: 28px;
+        }
+
+        .header-cta {
+            display: inline-block;
+            padding: 12px 28px;
+            background: #8B5CF6;
+            color: white;
+            text-decoration: none;
+            border-radius: 32px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+        }
+
+        .header-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(139, 92, 246, 0.4);
+        }
+
+        /* Hero секция */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '😂';
+            position: absolute;
+            font-size: 80px;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::before {
+            content: '🤣';
+            position: absolute;
+            font-size: 60px;
+            opacity: 0.08;
+            right: 5%;
+            top: 10%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .badge {
+            display: inline-block;
+            background: #8B5CF6;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 28px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            animation: slideInDown 0.8s ease;
+        }
+
+        .hero h1 {
+            font-family: 'Unbounded', sans-serif;
+            font-size: clamp(36px, 8vw, 72px);
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            animation: slideInUp 0.8s ease;
+        }
+
+        .hero .subtitle {
+            font-size: 18px;
+            color: #333;
+            max-width: 500px;
+            margin-bottom: 40px;
+            font-weight: 500;
+            animation: slideInUp 0.8s ease 0.1s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 48px;
+            background: #8B5CF6;
+            color: white;
+            text-decoration: none;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            box-shadow: 0 12px 32px rgba(139, 92, 246, 0.4);
+            cursor: pointer;
+            border: none;
+            animation: slideInUp 0.8s ease 0.2s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 48px rgba(139, 92, 246, 0.5);
+        }
+
+        .cta-button:active {
+            transform: translateY(-2px);
+        }
+
+        /* Как это работает */
+        .how-it-works {
+            background: #8B5CF6;
+            padding: 80px 40px;
+            text-align: center;
+            color: white;
+        }
+
+        .how-it-works h2 {
+            font-family: 'Unbounded', sans-serif;
+            font-size: clamp(32px, 6vw, 56px);
+            margin-bottom: 60px;
+            font-weight: 800;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .step {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px 30px;
+            border-radius: 40px;
+            backdrop-filter: blur(10px);
+            animation: slideInUp 0.8s ease;
+        }
+
+        .step-number {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+
+        .step h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .step p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Примеры работ */
+        .portfolio {
+            padding: 80px 40px;
+            background: rgba(255, 245, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portfolio::before {
+            content: '😂';
+            position: absolute;
+            top: 5%;
+            left: 8%;
+            font-size: 52px;
+            opacity: 0.07;
+            pointer-events: none;
+            z-index: 0;
+            animation: float1 15s ease-in-out infinite;
+        }
+
+        .portfolio::after {
+            content: '🤣';
+            position: absolute;
+            bottom: 10%;
+            right: 12%;
+            font-size: 48px;
+            opacity: 0.06;
+            pointer-events: none;
+            z-index: 0;
+            animation: float2 18s ease-in-out infinite;
+        }
+
+        .portfolio > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes float1 {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); }
+            25% { transform: translateY(-50px) translateX(40px) rotate(20deg); }
+            50% { transform: translateY(-80px) translateX(-30px) rotate(-15deg); }
+            75% { transform: translateY(-40px) translateX(50px) rotate(25deg); }
+            100% { transform: translateY(0) translateX(0) rotate(0deg); }
+        }
+
+        @keyframes float2 {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); }
+            25% { transform: translateY(40px) translateX(-50px) rotate(-25deg); }
+            50% { transform: translateY(70px) translateX(35px) rotate(20deg); }
+            75% { transform: translateY(35px) translateX(-40px) rotate(-20deg); }
+            100% { transform: translateY(0) translateX(0) rotate(0deg); }
+        }
+
+        .portfolio h2 {
+            font-family: 'Unbounded', sans-serif;
+            font-size: clamp(32px, 6vw, 56px);
+            text-align: center;
+            margin-bottom: 60px;
+            font-weight: 800;
+            position: relative;
+            z-index: 2;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .gallery::before {
+            content: '😎';
+            position: absolute;
+            top: -30px;
+            right: 15%;
+            font-size: 56px;
+            opacity: 0.06;
+            pointer-events: none;
+            z-index: 0;
+            animation: float3 20s ease-in-out infinite;
+        }
+
+        .gallery::after {
+            content: '🔥';
+            position: absolute;
+            bottom: 50px;
+            left: 10%;
+            font-size: 50px;
+            opacity: 0.07;
+            pointer-events: none;
+            z-index: 0;
+            animation: float4 17s ease-in-out infinite;
+        }
+
+        @keyframes float3 {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); }
+            25% { transform: translateY(-60px) translateX(30px) rotate(-18deg); }
+            50% { transform: translateY(-90px) translateX(-45px) rotate(22deg); }
+            75% { transform: translateY(-50px) translateX(45px) rotate(-12deg); }
+            100% { transform: translateY(0) translateX(0) rotate(0deg); }
+        }
+
+        @keyframes float4 {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); }
+            25% { transform: translateY(50px) translateX(-45px) rotate(22deg); }
+            50% { transform: translateY(85px) translateX(40px) rotate(-20deg); }
+            75% { transform: translateY(45px) translateX(-35px) rotate(18deg); }
+            100% { transform: translateY(0) translateX(0) rotate(0deg); }
+        }
+
+        .meme-card {
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transform: rotate(-2deg);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .meme-card:hover {
+            transform: rotate(0deg) translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .meme-image {
+            width: 100%;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            color: white;
+            object-fit: cover;
+        }
+
+        .meme-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            border-radius: 28px 28px 0 0;
+        }
+
+        .meme-description {
+            padding: 12px 16px;
+            font-size: 13px;
+            color: #666;
+            background: #f9f9f9;
+            border-radius: 0 0 28px 28px;
+            font-style: italic;
+            line-height: 1.4;
+        }
+
+        .meme-caption {
+            padding: 20px;
+            background: white;
+            text-align: center;
+            font-weight: 600;
+            color: #1a1a1a;
+            font-size: 14px;
+        }
+
+        /* Доверие (цифры) */
+        .trust {
+            background: linear-gradient(135deg, #FFF500 0%, #FFEE00 100%);
+            padding: 80px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trust::before {
+            content: '💯';
+            position: absolute;
+            top: 15%;
+            left: 12%;
+            font-size: 54px;
+            opacity: 0.06;
+            pointer-events: none;
+            z-index: 0;
+            animation: float5 19s ease-in-out infinite;
+        }
+
+        .trust::after {
+            content: '✨';
+            position: absolute;
+            bottom: 20%;
+            right: 10%;
+            font-size: 48px;
+            opacity: 0.07;
+            pointer-events: none;
+            z-index: 0;
+            animation: float6 22s ease-in-out infinite;
+        }
+
+        .trust h2 {
+            font-family: 'Unbounded', sans-serif;
+            font-size: clamp(32px, 6vw, 56px);
+            margin-bottom: 60px;
+            font-weight: 800;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes float5 {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); }
+            25% { transform: translateY(-45px) translateX(35px) rotate(-22deg); }
+            50% { transform: translateY(-75px) translateX(-40px) rotate(18deg); }
+            75% { transform: translateY(-35px) translateX(45px) rotate(-25deg); }
+            100% { transform: translateY(0) translateX(0) rotate(0deg); }
+        }
+
+        @keyframes float6 {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); }
+            25% { transform: translateY(45px) translateX(-40px) rotate(20deg); }
+            50% { transform: translateY(70px) translateX(35px) rotate(-22deg); }
+            75% { transform: translateY(40px) translateX(-30px) rotate(18deg); }
+            100% { transform: translateY(0) translateX(0) rotate(0deg); }
+        }
+
+        .stat {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 40px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            color: #8B5CF6;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* Финальный CTA */
+        .final-cta {
+            background: #8B5CF6;
+            padding: 80px 40px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-cta::before {
+            content: '🤣';
+            position: absolute;
+            top: 10%;
+            left: 8%;
+            font-size: 52px;
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 0;
+            animation: float7 16s ease-in-out infinite;
+        }
+
+        .final-cta::after {
+            content: '😎';
+            position: absolute;
+            bottom: 15%;
+            right: 12%;
+            font-size: 50px;
+            opacity: 0.07;
+            pointer-events: none;
+            z-index: 0;
+            animation: float8 19s ease-in-out infinite;
+        }
+
+        .final-cta h2 {
+            font-family: 'Unbounded', sans-serif;
+            font-size: clamp(28px, 5vw, 48px);
+            margin-bottom: 30px;
+            font-weight: 800;
+            position: relative;
+            z-index: 1;
+        }
+
+        .final-cta p {
+            font-size: 16px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes float7 {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); }
+            25% { transform: translateY(-40px) translateX(30px) rotate(18deg); }
+            50% { transform: translateY(-70px) translateX(-35px) rotate(-20deg); }
+            75% { transform: translateY(-35px) translateX(40px) rotate(22deg); }
+            100% { transform: translateY(0) translateX(0) rotate(0deg); }
+        }
+
+        @keyframes float8 {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); }
+            25% { transform: translateY(35px) translateX(-40px) rotate(-18deg); }
+            50% { transform: translateY(65px) translateX(30px) rotate(20deg); }
+            75% { transform: translateY(30px) translateX(-35px) rotate(-22deg); }
+            100% { transform: translateY(0) translateX(0) rotate(0deg); }
+        }
+
+        /* Подвал */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        footer a {
+            color: #8B5CF6;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        footer a:hover {
+            color: #FFF500;
+        }
+
+        footer .footer-brand {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        /* Animations */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scroll-triggered animations */
+        .section {
+            opacity: 0;
+            animation: fadeInSection 0.8s ease forwards;
+        }
+
+        @keyframes fadeInSection {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 16px 24px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .header-cta {
+                padding: 10px 20px;
+                font-size: 12px;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 40px 20px;
+            }
+
+            .how-it-works,
+            .portfolio,
+            .trust,
+            .final-cta {
+                padding: 60px 20px;
+            }
+
+            .steps,
+            .gallery,
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-button {
+                padding: 14px 36px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header>
+        <div class="logo">
+            <span class="logo-symbol">✕</span> шутки от крестика
+        </div>
+        <a href="https://t.me/kr1mth" class="header-cta">Пошутить</a>
+    </header>
+
+    <!-- Hero секция -->
+    <section class="hero section">
+        <div class="badge">20 лет в мемах</div>
+        <h1>Делаю мемы,<br>которые залетают</h1>
+        <p class="subtitle">Твой бренд заслуживает шуток, которые запомнят. И я знаю как.</p>
+        <a href="https://t.me/kr1mth" class="cta-button">Пошутить</a>
+    </section>
+
+    <!-- Как это работает -->
+    <section class="how-it-works section">
+        <h2>Как это работает</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Пишешь мне</h3>
+                <p>Рассказываешь идею, контекст, целевую аудиторию — всё что нужно</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Я колдую</h3>
+                <p>Превращаю твоё видение в мем, который всем понравится</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Ты постишь</h3>
+                <p>Получаешь готовый мем и делишься им с аудиторией</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Примеры работ -->
+    <section class="portfolio section">
+        <h2>Примеры работ</h2>
+        <div class="gallery">
+            <div class="meme-card">
+                <img src="https://i.pinimg.com/736x/cd/bc/38/cdbc383a7b376c83618249cc5a879460.jpg" alt="Мем">
+                <div class="meme-caption">Когда посмотрел на свое окружение</div>
+                <div class="meme-description">Осознание момента</div>
+            </div>
+            <div class="meme-card">
+                <img src="https://i.pinimg.com/1200x/ed/f4/17/edf41798ec6423edbd62360a6796d384.jpg" alt="Мем">
+                <div class="meme-caption">Как я представлял что приду в школу в 2к16 после летних каникул</div>
+                <div class="meme-description">Ожидание vs реальность</div>
+            </div>
+            <div class="meme-card">
+                <img src="https://i.pinimg.com/736x/6b/93/4e/6b934e8432791cf6e7050a2f7a53051a.jpg" alt="Мем">
+                <div class="meme-caption">А дальше чо?</div>
+                <div class="meme-description">Вопрос века</div>
+            </div>
+            <div class="meme-card">
+                <img src="https://i.pinimg.com/736x/e5/02/0a/e5020acf397734f8cc775e67c82d130b.jpg" alt="Мем">
+                <div class="meme-caption">Когда дал совет другу по отношениям и смотришь как они расстались</div>
+                <div class="meme-description">Ответственность реальна</div>
+            </div>
+            <div class="meme-card">
+                <img src="https://i.pinimg.com/736x/25/d7/f5/25d7f512fac0ff4f5e38f213fdd6b9fe.jpg" alt="Мем">
+                <div class="meme-caption">Бож пж это было бы оч вайбово</div>
+                <div class="meme-description">Мечты реальны</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Доверие -->
+    <section class="trust section">
+        <h2>Почему крестик?</h2>
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-number">20</div>
+                <div class="stat-label">лет опыта в мемах</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">3000+</div>
+                <div class="stat-label">готовых мемов</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">сохранёнок в избранное</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Финальный призыв -->
+    <section class="final-cta section">
+        <h2>Готов смешить вашу аудиторию?</h2>
+        <p>Один клик в Telegram — и мы начнём работать над вашей идеей. Никаких форм, никакой волокиты.</p>
+        <a href="https://t.me/kr1mth" class="cta-button">Пошутить</a>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="footer-brand">✕ шутки от крестика</div>
+        <p>Свяжись со мной:</p>
+        <p><a href="https://t.me/kr1mth">Telegram: @kr1mth</a></p>
+        <p style="font-size: 12px; color: #999; margin-top: 30px;">© 2026. Все шутки собственные. Лиц не вымышлены.</p>
+    </footer>
+
+    <script>
+        // Плавное появление секций при скролле
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Плавающие эмодзи при скролле
+        let scrollPos = 0;
+        window.addEventListener('scroll', () => {
+            scrollPos = window.scrollY;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrollPos * 0.5}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
